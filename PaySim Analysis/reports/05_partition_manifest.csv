@@ -1,0 +1,4 @@
+partition,start_step,end_step,transactions,fraud_cases,non_fraud_cases,fraud_rate_pct,unique_steps,output_file
+train,1,323,4463587,3643,4459944,0.08161597387930379,323,data/paysim/processed/paysim_train.csv.gz
+validation,324,378,980416,564,979852,0.057526600953064826,55,data/paysim/processed/paysim_validation.csv.gz
+test,379,743,918617,4006,914611,0.43609034015264253,365,data/paysim/processed/paysim_test.csv.gz
