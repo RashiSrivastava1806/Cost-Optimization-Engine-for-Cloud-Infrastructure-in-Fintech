@@ -1,0 +1,97 @@
+=====================================================================================
+PAYSIM FRAUD DETECTION EVALUATION
+=====================================================================================
+
+Loading validation partition...
+Validation transactions: 980416
+Validation fraud cases: 564
+Fraud prevalence: 0.057527 %
+
+=====================================================================================
+Logistic SGD
+=====================================================================================
+Prediction time: 0.28 seconds
+PR-AUC: 0.055378
+ROC-AUC: 0.980918
+
+=====================================================================================
+Random Forest
+=====================================================================================
+Prediction time: 2.92 seconds
+PR-AUC: 0.526115
+ROC-AUC: 0.993128
+
+=====================================================================================
+THRESHOLD ANALYSIS
+=====================================================================================
+
+Logistic SGD
+       model  threshold  alerts  true_positives  false_positives  true_negatives  false_negatives  precision  recall      f1
+Logistic SGD      0.010  232949             564           232385          747467                0    0.00242 1.00000 0.00483
+Logistic SGD      0.025  217022             564           216458          763394                0    0.00260 1.00000 0.00518
+Logistic SGD      0.050  207319             564           206755          773097                0    0.00272 1.00000 0.00543
+Logistic SGD      0.075  201451             564           200887          778965                0    0.00280 1.00000 0.00558
+Logistic SGD      0.100  197261             564           196697          783155                0    0.00286 1.00000 0.00570
+Logistic SGD      0.150  190025             564           189461          790391                0    0.00297 1.00000 0.00592
+Logistic SGD      0.200  182026             564           181462          798390                0    0.00310 1.00000 0.00618
+Logistic SGD      0.300  160696             562           160134          819718                2    0.00350 0.99645 0.00697
+Logistic SGD      0.400  135664             561           135103          844749                3    0.00414 0.99468 0.00824
+Logistic SGD      0.500  109251             555           108696          871156                9    0.00508 0.98404 0.01011
+Logistic SGD      0.600   82340             544            81796          898056               20    0.00661 0.96454 0.01312
+Logistic SGD      0.700   55315             509            54806          925046               55    0.00920 0.90248 0.01822
+Logistic SGD      0.800   29238             428            28810          951042              136    0.01464 0.75887 0.02872
+Logistic SGD      0.900    7804             297             7507          972345              267    0.03806 0.52660 0.07098
+
+Random Forest
+        model  threshold  alerts  true_positives  false_positives  true_negatives  false_negatives  precision  recall      f1
+Random Forest      0.010   85339             562            84777          895075                2    0.00659 0.99645 0.01308
+Random Forest      0.025   60196             559            59637          920215                5    0.00929 0.99113 0.01840
+Random Forest      0.050   44329             546            43783          936069               18    0.01232 0.96809 0.02432
+Random Forest      0.075   36827             541            36286          943566               23    0.01469 0.95922 0.02894
+Random Forest      0.100   30995             527            30468          949384               37    0.01700 0.93440 0.03340
+Random Forest      0.150   22069             513            21556          958296               51    0.02325 0.90957 0.04533
+Random Forest      0.200   14179             497            13682          966170               67    0.03505 0.88121 0.06742
+Random Forest      0.300    3177             372             2805          977047              192    0.11709 0.65957 0.19888
+Random Forest      0.400     425             280              145          979707              284    0.65882 0.49645 0.56623
+Random Forest      0.500     324             252               72          979780              312    0.77778 0.44681 0.56757
+Random Forest      0.600     273             241               32          979820              323    0.88278 0.42730 0.57587
+Random Forest      0.700     145             142                3          979849              422    0.97931 0.25177 0.40056
+Random Forest      0.800       0               0                0          979852              564    0.00000 0.00000 0.00000
+Random Forest      0.900       0               0                0          979852              564    0.00000 0.00000 0.00000
+
+=====================================================================================
+ALERT BUDGET ANALYSIS
+=====================================================================================
+        model  alert_budget  fraud_detected  non_fraud_alerts  precision_at_k  recall_at_k
+ Logistic SGD           100               9                91         0.09000      0.01596
+ Logistic SGD           250              37               213         0.14800      0.06560
+ Logistic SGD           500              67               433         0.13400      0.11879
+ Logistic SGD          1000             106               894         0.10600      0.18794
+ Logistic SGD          2500             189              2311         0.07560      0.33511
+ Logistic SGD          5000             253              4747         0.05060      0.44858
+ Logistic SGD         10000             323              9677         0.03230      0.57270
+ Logistic SGD         25000             409             24591         0.01636      0.72518
+ Logistic SGD         50000             496             49504         0.00992      0.87943
+Random Forest           100             100                 0         1.00000      0.17730
+Random Forest           250             225                25         0.90000      0.39894
+Random Forest           500             285               215         0.57000      0.50532
+Random Forest          1000             307               693         0.30700      0.54433
+Random Forest          2500             342              2158         0.13680      0.60638
+Random Forest          5000             423              4577         0.08460      0.75000
+Random Forest         10000             481              9519         0.04810      0.85284
+Random Forest         25000             515             24485         0.02060      0.91312
+Random Forest         50000             553             49447         0.01106      0.98050
+
+=====================================================================================
+RANKING METRICS
+=====================================================================================
+        model   pr_auc  roc_auc  validation_fraud_prevalence  validation_transactions  validation_fraud_cases
+ Logistic SGD 0.055378 0.980918                     0.000575                   980416                     564
+Random Forest 0.526115 0.993128                     0.000575                   980416                     564
+
+GENERATED FILES
+PaySim Analysis/reports/07_threshold_analysis.csv
+PaySim Analysis/reports/07_alert_budget_analysis.csv
+PaySim Analysis/reports/07_ranking_metrics.csv
+
+EVALUATION COMPLETE
