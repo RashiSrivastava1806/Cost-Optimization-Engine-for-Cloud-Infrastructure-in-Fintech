@@ -1,0 +1,41 @@
+model,feature,importance
+Pre-transaction baseline,step,0.044211275696008856
+Pre-transaction baseline,amount,0.23869877625404257
+Pre-transaction baseline,oldbalanceOrg,0.29791675862844985
+Pre-transaction baseline,oldbalanceDest,0.08970651107733309
+Pre-transaction baseline,type_CASH_IN,0.08604971790549296
+Pre-transaction baseline,type_CASH_OUT,0.06837763998202089
+Pre-transaction baseline,type_DEBIT,0.0005408740843798651
+Pre-transaction baseline,type_PAYMENT,0.08067145812597497
+Pre-transaction baseline,type_TRANSFER,0.09382698824629694
+Add newbalanceOrig,step,0.03449449987243473
+Add newbalanceOrig,amount,0.18651687054738633
+Add newbalanceOrig,oldbalanceOrg,0.3143477749379741
+Add newbalanceOrig,oldbalanceDest,0.07062628999420899
+Add newbalanceOrig,newbalanceOrig,0.15882596806903543
+Add newbalanceOrig,type_CASH_IN,0.045002274652559716
+Add newbalanceOrig,type_CASH_OUT,0.043236695927951894
+Add newbalanceOrig,type_DEBIT,0.0002607592251896657
+Add newbalanceOrig,type_PAYMENT,0.077356749745394
+Add newbalanceOrig,type_TRANSFER,0.06933211702786521
+Add newbalanceDest,step,0.03635319518778029
+Add newbalanceDest,amount,0.19445079106833665
+Add newbalanceDest,oldbalanceOrg,0.2737157929829758
+Add newbalanceDest,oldbalanceDest,0.07457071969137252
+Add newbalanceDest,newbalanceDest,0.08124333596578973
+Add newbalanceDest,type_CASH_IN,0.0853933495249446
+Add newbalanceDest,type_CASH_OUT,0.06735384012523248
+Add newbalanceDest,type_DEBIT,0.0005222001058427209
+Add newbalanceDest,type_PAYMENT,0.08224352919851802
+Add newbalanceDest,type_TRANSFER,0.10415324614920721
+Add both post-transaction balances,step,0.027996289410663545
+Add both post-transaction balances,amount,0.14336624785848157
+Add both post-transaction balances,oldbalanceOrg,0.3074802050542367
+Add both post-transaction balances,oldbalanceDest,0.0562455652694756
+Add both post-transaction balances,newbalanceOrig,0.16564485564878573
+Add both post-transaction balances,newbalanceDest,0.06864238030474427
+Add both post-transaction balances,type_CASH_IN,0.033553932115583975
+Add both post-transaction balances,type_CASH_OUT,0.04173711500482012
+Add both post-transaction balances,type_DEBIT,0.00018743616427376308
+Add both post-transaction balances,type_PAYMENT,0.07499922361571709
+Add both post-transaction balances,type_TRANSFER,0.08014674955321767
