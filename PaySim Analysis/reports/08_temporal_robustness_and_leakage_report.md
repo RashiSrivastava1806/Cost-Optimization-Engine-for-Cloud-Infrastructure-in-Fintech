@@ -334,3 +334,74 @@ These findings establish the need to distinguish between real-time detection and
 
 Finally, the PaySim supervised fraud experiments constitute a cross-domain evaluation of a newly trained classifier. They do not establish direct transferability of FinOptiCloud's original cloud anomaly detection model. That requires a separate experiment applying the original anomaly detection methodology to the new domain without conflating retraining with transfer.
 
+
+---
+
+## 11. Final Held-Out Test Evaluation
+
+After completing feature selection and freezing the evaluation threshold, the previously trained Random Forest was evaluated on the chronological test partition (steps 379–743).
+
+The model was not retrained, and the test partition was not used for threshold selection.
+
+### 11.1 Evaluation configuration
+
+- Model: Random Forest
+- Features: step, type, amount, oldbalanceOrg, oldbalanceDest
+- Threshold: 0.60
+- Training sample: 500,000 transactions
+- Test transactions: 918,617
+- Test fraud cases: 4,006
+- Test fraud prevalence: 0.436090%
+
+### 11.2 Final test metrics
+
+| Metric | Test result |
+|---|---:|
+| PR-AUC | 0.702863 |
+| ROC-AUC | 0.993108 |
+| Precision | 0.977801 |
+| Recall | 0.461807 |
+| F1-score | 0.627331 |
+| True positives | 1,850 |
+| False positives | 42 |
+| True negatives | 914,569 |
+| False negatives | 2,156 |
+| Prediction time | 2.85 seconds |
+
+### 11.3 Confusion matrix
+
+| Actual / Predicted | Fraud | Non-fraud |
+|---|---:|---:|
+| Fraud | 1,850 | 2,156 |
+| Non-fraud | 42 | 914,569 |
+
+### 11.4 Validation versus test comparison
+
+| Metric | Validation | Test |
+|---|---:|---:|
+| PR-AUC | 0.526116 | 0.702863 |
+| ROC-AUC | 0.993128 | 0.993108 |
+| Precision | 0.882784 | 0.977801 |
+| Recall | 0.427305 | 0.461807 |
+| F1-score | 0.575866 | 0.627331 |
+
+The test partition has a fraud prevalence of 0.436090%, compared with 0.057527% in validation.
+
+This represents a substantial change in class prevalence. Precision and PR-AUC are sensitive to class prevalence, so their increase should not be interpreted as proof that the model became intrinsically better at generalization.
+
+The ROC-AUC remained nearly unchanged, indicating similar overall ranking discrimination under the two evaluation periods.
+
+At the frozen threshold, the model identified 1,850 fraudulent transactions while generating 42 false-positive alerts. However, it missed 2,156 fraudulent transactions.
+
+Consequently, the model demonstrates a high-precision, relatively low-recall operating point. It should not be described as a high-coverage fraud detection system.
+
+### 11.5 Final interpretation
+
+The held-out chronological evaluation provides evidence that the pre-transaction Random Forest maintains strong ranking performance on the later PaySim period.
+
+However, the model's recall of approximately 46.18% indicates that more than half of the fraudulent transactions were not detected at the selected threshold.
+
+The results must be interpreted within the limitations of the synthetic dataset and its temporal and prevalence characteristics.
+
+This evaluation concerns the newly trained PaySim supervised fraud classifier. It does not establish direct transferability of FinOptiCloud's original cloud anomaly detection component.
+

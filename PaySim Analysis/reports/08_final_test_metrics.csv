@@ -1,2 +1,2 @@
 model,evaluation,threshold,test_transactions,test_fraud_cases,test_fraud_prevalence_pct,pr_auc,roc_auc,precision,recall,f1,true_positives,false_positives,true_negatives,false_negatives,prediction_seconds
-Random Forest,Final held-out chronological test,0.6,918617,4006,0.43609034015264253,0.7028626553903411,0.993107810051608,0.9778012684989429,0.4618072890664004,0.6273312987453374,1850,42,914569,2156,3.22
+Random Forest,Final held-out chronological test,0.6,918617,4006,0.43609034015264253,0.7028626553903411,0.993107810051608,0.9778012684989429,0.4618072890664004,0.6273312987453374,1850,42,914569,2156,2.85

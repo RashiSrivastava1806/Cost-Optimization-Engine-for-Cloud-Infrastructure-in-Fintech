@@ -14,5 +14,5 @@
     "false_positives": 42,
     "true_negatives": 914569,
     "false_negatives": 2156,
-    "prediction_seconds": 3.22
+    "prediction_seconds": 2.85
 }
