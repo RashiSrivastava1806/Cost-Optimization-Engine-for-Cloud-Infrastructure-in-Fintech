@@ -1,0 +1,18 @@
+{
+    "model": "Random Forest",
+    "evaluation": "Final held-out chronological test",
+    "threshold": 0.6,
+    "test_transactions": 918617,
+    "test_fraud_cases": 4006,
+    "test_fraud_prevalence_pct": 0.43609034015264253,
+    "pr_auc": 0.7028626553903411,
+    "roc_auc": 0.993107810051608,
+    "precision": 0.9778012684989429,
+    "recall": 0.4618072890664004,
+    "f1": 0.6273312987453374,
+    "true_positives": 1850,
+    "false_positives": 42,
+    "true_negatives": 914569,
+    "false_negatives": 2156,
+    "prediction_seconds": 3.22
+}
