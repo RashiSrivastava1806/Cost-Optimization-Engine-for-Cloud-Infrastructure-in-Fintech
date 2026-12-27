@@ -1,6 +1,3 @@
- touch "PaySim Analysis/cross_domain_feature_mapping.py"
-
-cat > "PaySim Analysis/cross_domain_feature_mapping.py" <<'PY'
 from pathlib import Path
 import pandas as pd
 
