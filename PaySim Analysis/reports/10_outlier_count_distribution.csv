@@ -1,0 +1,15 @@
+transaction_group,outlier_method,outlier_count,transaction_count,percentage
+Legitimate,IQR_Outlier_Count,0,681339,69.53488894241171
+Legitimate,IQR_Outlier_Count,1,241214,24.617391197854367
+Legitimate,IQR_Outlier_Count,2,55723,5.686879242987716
+Legitimate,IQR_Outlier_Count,3,1576,0.16084061674620248
+Legitimate,ZScore_Outlier_Count,0,922089,94.10492605005653
+Legitimate,ZScore_Outlier_Count,1,53771,5.487665484175161
+Legitimate,ZScore_Outlier_Count,2,3992,0.4074084657682997
+Fraud,IQR_Outlier_Count,0,215,38.12056737588653
+Fraud,IQR_Outlier_Count,1,97,17.19858156028369
+Fraud,IQR_Outlier_Count,2,230,40.78014184397163
+Fraud,IQR_Outlier_Count,3,22,3.900709219858156
+Fraud,ZScore_Outlier_Count,0,459,81.38297872340425
+Fraud,ZScore_Outlier_Count,1,90,15.957446808510639
+Fraud,ZScore_Outlier_Count,2,15,2.6595744680851063

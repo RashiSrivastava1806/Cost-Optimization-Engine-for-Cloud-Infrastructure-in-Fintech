@@ -1,0 +1,4 @@
+detector,total_alerts,true_positives,false_positives,fraud_precision_pct
+Statistical_Anomaly_Flag,298862,349,298513,0.11677630478280947
+Adapted_Contextual_Flag,443481,306,443175,0.06899957382616166
+Combined_Anomaly_Flag,591146,367,590779,0.06208280187973868
