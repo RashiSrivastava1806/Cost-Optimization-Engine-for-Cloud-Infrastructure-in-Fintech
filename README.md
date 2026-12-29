@@ -24,6 +24,7 @@ FinOptiCloud combines billing analytics with rule-based decision support to help
 - [Implementation Examples](#implementation-examples)
 - [Experimental Results](#experimental-results)
 - [External Dataset Validation](#external-dataset-validation)
+- [PaySim Cross-Domain Evaluation](#paysim-cross-domain-evaluation)
 - [SLA Evidence Assessment](#sla-evidence-assessment)
 - [Limitations](#limitations)
 - [Future Enhancements](#future-enhancements)
@@ -535,6 +536,40 @@ FinOptiCloud also includes exploratory evaluation using the Microsoft FinOps Too
 The dataset contains negative billed-cost records, which may reflect credits, adjustments, or other billing semantics. These records must not automatically be treated as errors.
 
 This external experiment supports investigation of the framework's compatibility with a different billing schema. It does not, by itself, establish generalization across cloud providers, validate all model outputs, or demonstrate SLA compliance.
+
+## PaySim Cross-Domain Evaluation
+
+A separate experiment evaluates the transferability of FinOptiCloud's anomaly-screening methodology using PaySim, a synthetic financial transaction dataset containing 6,362,620 transactions and 8,213 simulated fraud cases.
+
+This experiment is a cross-domain stress test, not a financial fraud detection feature of FinOptiCloud.
+
+### Experimental findings
+
+The original statistical anomaly-screening methodology achieved the following results on the chronological held-out PaySim test partition:
+
+| Metric | Result |
+|---|---:|
+| Fraud recall | 64.03% |
+| Precision | 0.9488% |
+| Transactions flagged | 270,354 |
+| False positives | 267,789 |
+
+The results indicate partial transfer of statistical screening signals, but poor alert efficiency.
+
+A separately trained PaySim Random Forest classifier achieved 97.78% precision and 46.18% recall at its frozen test threshold. This is a domain-specific supervised baseline, not a transferred FinOptiCloud detector.
+
+A further PaySim-specific origin-balance equality rule achieved 100% precision and 97.1543% recall on the held-out test partition. This rule was developed separately and is not part of the original FinOptiCloud methodology.
+
+### Interpretation and limitations
+
+- PaySim is synthetic and does not represent the full complexity of real banking transactions.
+- Financial fraud labels are not interchangeable with general anomaly labels.
+- Cloud utilization and service-cost features have no direct equivalents in PaySim.
+- The adapted contextual detector is not an exact reproduction of the original cloud contextual logic.
+- The origin-balance rule requires independent validation on other datasets.
+- These results do not establish FinOptiCloud as a production-ready fraud detection system.
+
+The complete methodology, experiment design, comparisons, and limitations are documented in [the final PaySim experiment report](PaySim%20Analysis/reports/11_final_experiment_consolidation.md).
 
 ## SLA Evidence Assessment
 
