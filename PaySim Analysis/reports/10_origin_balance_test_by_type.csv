@@ -1,0 +1,6 @@
+type,transactions,fraud_cases,alerts,true_positives,false_positives
+CASH_IN,204069,0,0,0,0
+CASH_OUT,310302,2003,1990,1990,0
+DEBIT,6588,0,0,0,0
+PAYMENT,317437,0,0,0,0
+TRANSFER,80221,2003,1902,1902,0

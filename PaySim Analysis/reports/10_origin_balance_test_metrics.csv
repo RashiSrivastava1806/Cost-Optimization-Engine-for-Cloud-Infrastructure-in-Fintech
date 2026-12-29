@@ -1,0 +1,2 @@
+transactions,fraud_cases,fraud_prevalence_pct,alerts,true_positives,false_positives,true_negatives,false_negatives,precision_pct,recall_pct,f1,false_positive_rate_pct,alert_rate_pct
+918617,4006,0.43609034015264253,3892,3892,0,914611,114,100.0,97.15426859710435,0.9855659660673588,0.0,0.42368038039792427
